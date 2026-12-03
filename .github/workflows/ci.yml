@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-quality-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install LightGBM OpenMP runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgomp1
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Ruff lint checks
+        run: ruff check src api ui tests scripts
+
+      - name: Bootstrap synthetic smoke artifacts if git-ignored
+        run: python -m scripts.ci_seed_smoke_artifacts
+
+      - name: Run full pytest suite
+        run: pytest -v
+
+      - name: Validate Docker Compose configuration
+        run: docker compose -f docker/docker-compose.yml config > /dev/null
+
+  frontend-quality-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Typecheck & build React Vite cockpit
+        run: npm --prefix frontend run build
+
+      - name: Run Vitest component suite
+        run: npm --prefix frontend test

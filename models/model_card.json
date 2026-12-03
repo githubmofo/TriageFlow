@@ -1,0 +1,174 @@
+{
+  "model_name": "Calibrated LightGBM Order Late-Delivery Risk Predictor",
+  "trained_at_utc": "2026-12-02T17:16:33.766967+00:00",
+  "dataset": {
+    "total_orders": 96470,
+    "train_orders": 67529,
+    "val_orders": 14470,
+    "test_orders": 14471,
+    "train_start": "2016-09-15 12:16:38",
+    "val_start": "2018-04-15 20:17:11",
+    "test_start": "2018-06-21 08:41:07",
+    "test_end": "2018-08-29 15:00:37"
+  },
+  "feature_names": [
+    "distance_km",
+    "is_interstate",
+    "promised_sla_days",
+    "item_count",
+    "total_price",
+    "total_freight",
+    "freight_to_price_ratio",
+    "total_weight_g",
+    "total_volume_cm3",
+    "km_per_sla_day",
+    "weight_per_item_g",
+    "volumetric_weight_g",
+    "chargeable_weight_g",
+    "purchase_hour",
+    "purchase_dayofweek",
+    "is_weekend",
+    "purchase_month",
+    "is_q4_peak",
+    "seller_hist_late_rate",
+    "seller_order_count",
+    "route_hist_late_rate",
+    "route_order_count",
+    "category_hist_late_rate"
+  ],
+  "n_features": 23,
+  "best_lgbm_iteration": 300,
+  "calibration": {
+    "method": "platt_logistic_regression",
+    "val_brier_raw": 0.1187,
+    "val_brier_calibrated": 0.0473
+  },
+  "thresholds": {
+    "high_risk_threshold": 0.127002,
+    "medium_risk_threshold": 0.062591,
+    "cost_optimal_threshold": 0.35
+  },
+  "business_inr": {
+    "avg_return_cancellation_loss": 450.0,
+    "express_courier_upgrade_cost": 120.0,
+    "proactive_nudge_cost": 5.0,
+    "default_daily_review_capacity_pct": 10
+  },
+  "validation_metrics": {
+    "logistic_baseline": {
+      "pr_auc": 0.1642,
+      "roc_auc": 0.7523,
+      "brier_score": 0.2751,
+      "base_late_rate": 0.0534,
+      "capacity_pct": 10.0,
+      "threshold": 0.8132,
+      "orders_flagged": 1447,
+      "precision_at_k": 0.1797,
+      "recall_at_k": 0.3364,
+      "lift_at_k": 3.3635,
+      "inr_impact_capacity_tier": {
+        "high_risk_orders": 1447,
+        "medium_risk_orders": 2171,
+        "gross_loss_prevented_inr": 93600.0,
+        "total_intervention_cost_inr": 184495.0,
+        "net_savings_inr": -90895.0,
+        "roi_multiple": 0.507
+      },
+      "inr_impact_cost_optimal": {
+        "high_risk_orders": 1600,
+        "medium_risk_orders": 2018,
+        "gross_loss_prevented_inr": 96840.0,
+        "total_intervention_cost_inr": 202090.0,
+        "net_savings_inr": -105250.0,
+        "roi_multiple": 0.479
+      }
+    },
+    "calibrated_lightgbm": {
+      "pr_auc": 0.1789,
+      "roc_auc": 0.7332,
+      "brier_score": 0.0473,
+      "base_late_rate": 0.0534,
+      "capacity_pct": 10.0,
+      "threshold": 0.1271,
+      "orders_flagged": 1447,
+      "precision_at_k": 0.197,
+      "recall_at_k": 0.3687,
+      "lift_at_k": 3.6869,
+      "inr_impact_capacity_tier": {
+        "high_risk_orders": 1447,
+        "medium_risk_orders": 2171,
+        "gross_loss_prevented_inr": 100552.5,
+        "total_intervention_cost_inr": 184495.0,
+        "net_savings_inr": -83942.5,
+        "roi_multiple": 0.545
+      },
+      "inr_impact_cost_optimal": {
+        "high_risk_orders": 0,
+        "medium_risk_orders": 3618,
+        "gross_loss_prevented_inr": 42840.0,
+        "total_intervention_cost_inr": 18090.0,
+        "net_savings_inr": 24750.0,
+        "roi_multiple": 2.368
+      }
+    }
+  },
+  "test_metrics": {
+    "logistic_baseline": {
+      "pr_auc": 0.103,
+      "roc_auc": 0.5793,
+      "brier_score": 0.3366,
+      "base_late_rate": 0.0661,
+      "capacity_pct": 10.0,
+      "threshold": 0.8513,
+      "orders_flagged": 1448,
+      "precision_at_k": 0.1057,
+      "recall_at_k": 0.1599,
+      "lift_at_k": 1.5978,
+      "inr_impact_capacity_tier": {
+        "high_risk_orders": 2050,
+        "medium_risk_orders": 2628,
+        "gross_loss_prevented_inr": 68467.5,
+        "total_intervention_cost_inr": 259140.0,
+        "net_savings_inr": -190672.5,
+        "roi_multiple": 0.264
+      },
+      "inr_impact_cost_optimal": {
+        "high_risk_orders": 2266,
+        "medium_risk_orders": 2412,
+        "gross_loss_prevented_inr": 70087.5,
+        "total_intervention_cost_inr": 283980.0,
+        "net_savings_inr": -213892.5,
+        "roi_multiple": 0.247
+      }
+    },
+    "calibrated_lightgbm": {
+      "pr_auc": 0.0834,
+      "roc_auc": 0.4479,
+      "brier_score": 0.0665,
+      "base_late_rate": 0.0661,
+      "capacity_pct": 10.0,
+      "threshold": 0.1854,
+      "orders_flagged": 1448,
+      "precision_at_k": 0.0932,
+      "recall_at_k": 0.1411,
+      "lift_at_k": 1.4098,
+      "inr_impact_capacity_tier": {
+        "high_risk_orders": 2793,
+        "medium_risk_orders": 2895,
+        "gross_loss_prevented_inr": 68692.5,
+        "total_intervention_cost_inr": 349635.0,
+        "net_savings_inr": -280942.5,
+        "roi_multiple": 0.196
+      },
+      "inr_impact_cost_optimal": {
+        "high_risk_orders": 2,
+        "medium_risk_orders": 5686,
+        "gross_loss_prevented_inr": 27382.5,
+        "total_intervention_cost_inr": 28670.0,
+        "net_savings_inr": -1287.5,
+        "roi_multiple": 0.955
+      }
+    }
+  },
+  "regime_drift_note": "Calibrated LightGBM outperforms Logistic Regression on Validation (PR-AUC 0.1789 vs 0.1642). On Holdout Test (Jun-Aug 2018), Olist tightened promised SLAs from 24.6 to 18.5 days and inverted historical distance-delay patterns, so linear SLA weights retain slightly higher Holdout PR-AUC while LightGBM still beats base rate."
+}

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /triage
+Allow: /scorecards
+Allow: /simulator
+Allow: /privacy
+Allow: /terms
+Disallow: /api/
+
+Sitemap: https://triageflow.example.com/sitemap.xml

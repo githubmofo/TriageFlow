@@ -1,0 +1,48 @@
+paths:
+  raw_dir: "data/raw"
+  processed_dataset: "data/processed/orders_master.parquet"
+  database_url: "sqlite:///data/processed/ops_logs.db"
+  model_artifact: "models/artifacts/order_risk_v1.joblib"
+  explainer_artifact: "models/artifacts/shap_explainer.joblib"
+  model_card: "models/model_card.json"
+
+data:
+  required_raw_files:
+    - "olist_orders_dataset.csv"
+    - "olist_order_items_dataset.csv"
+    - "olist_customers_dataset.csv"
+    - "olist_sellers_dataset.csv"
+    - "olist_products_dataset.csv"
+    - "olist_geolocation_dataset.csv"
+  forbidden_leakage_columns:
+    - "order_approved_at"
+    - "order_delivered_carrier_date"
+    - "order_delivered_customer_date"
+    - "review_score"
+    - "review_comment_message"
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+features:
+  bayesian_smoothing_m: 10.0
+  volumetric_divisor: 5000.0
+
+model:
+  random_state: 42
+  lgbm_params:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+    colsample_bytree: 0.8
+    subsample: 0.8
+    random_state: 42
+    n_jobs: -1
+
+business_inr:
+  avg_return_cancellation_loss: 450.0
+  express_courier_upgrade_cost: 120.0
+  proactive_nudge_cost: 5.0
+  default_daily_review_capacity_pct: 10
